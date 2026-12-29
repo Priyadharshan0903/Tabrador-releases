@@ -116,14 +116,62 @@
     return busy;
   });
 
-  // ---- The ball in the footer rolls along the name to the dog.
-  const ball = $('#ball'), sign = $('#sign'), looking = byElement.get($('.dog', sign));
-  movers.push(() => {
-    if (!looking.near) return false;
-    const left = calm.matches ? 0 : 1 - progress(sign);
-    ball.style.transform = left ? `translateX(${(left * 1.5).toFixed(3)}em) rotate(${Math.round(left * 640)}deg)` : '';
-    return false;
-  });
+  // ---- The name in the footer comes in like a title card. The letters rise, the dog pops up and takes
+  // hold, and the ball bounces in to finish the word. Then the ball hops now and then, and the dog
+  // glances at it. It runs on its own time, not with the scroll, so it stays smooth.
+  const sign = $('#sign'), ball = $('#ball'), hop = $('i', ball), spin = $('svg', ball);
+  const glance = $$('.eye', sign);
+  let playing = [];
+  const move = (el, frames, options) => playing.push(el.animate(frames, { fill: 'backwards', ...options }));
+  const at = (offset, up, wide = 1, high = 1, easing = 'ease-out') => ({ offset, easing, transform: `translateY(${-up}em) scale(${wide}, ${high})` });
+  const look = (offset, x, y) => ({ offset, easing: 'ease-out', transform: `translate(${x}px, ${y}px)` });
+  const turned = (offset, turn) => ({ offset, transform: `rotate(${turn}deg)` });
+  const across = (offset, x) => ({ offset, transform: `translateX(${x}em)` });
+  const rise = (from) => [{ transform: `translateY(${from})`, opacity: 0 }, { offset: 0.25, opacity: 1 }, { transform: 'translateY(0)', opacity: 1 }];
+
+  function rest() {
+    for (const one of playing) one.cancel();
+    playing = [];
+  }
+  function title() {
+    rest();
+    const settle = 'cubic-bezier(.2,1.3,.4,1)';
+    $$('.l', sign).forEach((letter, i) => move(letter, rise('340px'), { duration: 620, delay: i * 70, easing: settle }));
+    move($('.dog', sign), rise('.8em'), { duration: 560, delay: 700, easing: settle });
+    $$('.paw', sign).forEach((paw, i) => move(paw, rise('-.12em'), { duration: 260, delay: 1130 + i * 90, easing: 'ease-in' }));
+    bounce(1350);
+  }
+  function bounce(delay) {
+    const come = { duration: 1700, delay }, again = { duration: 3000, delay: delay + 2300, iterations: Infinity, fill: 'none' };
+    // It hits the top of the last letter, hops over it and drops into its place.
+    move(ball, [across(0, 1.15), across(0.28, 0.41), across(0.58, 0), across(1, 0)], come);
+    move(spin, [turned(0, 266), turned(0.58, 0), turned(1, 0)], come);
+    move(hop, [
+      at(0, 0.95, 1, 1, 'ease-in'), at(0.28, 0.495, 1.05, 0.93), at(0.4, 0.72, 1, 1, 'ease-in'), at(0.58, 0, 1.08, 0.9),
+      at(0.7, 0.16, 1, 1, 'ease-in'), at(0.82, 0, 1.04, 0.95), at(0.89, 0.04, 1, 1, 'ease-in'), at(0.96, 0), at(1, 0),
+    ], come);
+    // Half a turn of the ball looks the same, so this can repeat for ever.
+    move(spin, [turned(0, 0), turned(0.06, 0), turned(0.3, -180), turned(1, -180)], again);
+    move(hop, [
+      at(0, 0), at(0.06, 0, 1.07, 0.9), at(0.18, 0.24, 0.98, 1.03, 'ease-in'), at(0.3, 0, 1.07, 0.91),
+      at(0.37, 0.06, 1, 1, 'ease-in'), at(0.44, 0, 1.02, 0.97), at(0.48, 0), at(1, 0),
+    ], again);
+    for (const eye of glance) {
+      move(eye, [look(0, 1.1, -1), look(0.28, 1.2, -0.7), look(0.58, 1.2, 0.8), look(0.7, 1.2, 0.2), look(0.88, 1.1, 0.8), look(1, 0, 0)], come);
+      move(eye, [look(0, 0, 0), look(0.06, 1.2, 0.7), look(0.18, 1.2, -0.2), look(0.3, 1.2, 0.8), look(0.46, 1.1, 0.7), look(0.56, 0, 0), look(1, 0, 0)], again);
+    }
+  }
+  ball.addEventListener('click', () => { if (!calm.matches) { rest(); bounce(0); } });
+  new IntersectionObserver(([entry]) => {
+    if (calm.matches) { rest(); sign.classList.remove('waiting'); return; }
+    if (!entry.isIntersecting) {
+      rest();
+      sign.classList.add('waiting');
+    } else if (!playing.length && entry.intersectionRatio >= 0.3) {
+      sign.classList.remove('waiting');
+      title();
+    }
+  }, { threshold: [0, 0.3] }).observe(sign);
 
   // ---- The approval window on the first screen
   const host = byElement.get($('#host'));
