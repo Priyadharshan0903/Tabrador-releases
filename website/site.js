@@ -116,23 +116,50 @@
     return busy;
   });
 
-  // ---- The ball in the footer rolls in along the name, and stops by the dog. It rolls on its own
-  // time, not with the scroll, so the browser can keep it smooth. It turns as far as it travels.
-  const ball = $('#ball'), far = 1, turn = (far / 0.105) * (180 / Math.PI);
-  let roll = null;
+  // ---- The ball in the footer bounces in along the name, then keeps hopping while the dog glances
+  // at it. It runs on its own time, not with the scroll, so the browser can keep it smooth.
+  const ball = $('#ball'), hop = $('i', ball), spin = $('svg', ball), glance = $$('#sign .eye');
+  let playing = [];
+  const at = (offset, up, wide = 1, high = 1, easing = 'ease-out') => ({ offset, easing, transform: `translateY(${-up}em) scale(${wide}, ${high})` });
+  const look = (offset, x, y) => ({ offset, easing: 'ease-out', transform: `translate(${x}px, ${y}px)` });
+  function rest() {
+    for (const one of playing) one.cancel();
+    playing = [];
+  }
+  function bounce() {
+    rest();
+    const come = { duration: 1900, easing: 'cubic-bezier(.25,.55,.45,1)' };
+    const drop = { duration: 1900 }, again = { duration: 2600, delay: 2500, iterations: Infinity };
+    playing = [
+      ball.animate([{ transform: 'translateX(1em)', opacity: 0 }, { offset: 0.12, opacity: 1 }, { transform: 'translateX(0em)', opacity: 1 }], come),
+      spin.animate([{ transform: 'rotate(546deg)' }, { transform: 'rotate(0deg)' }], come), // as far as it travels
+      hop.animate([
+        at(0, 0.42, 1, 1, 'ease-in'), at(0.26, 0, 1.1, 0.88), at(0.44, 0.24, 1, 1, 'ease-in'), at(0.62, 0, 1.07, 0.92),
+        at(0.73, 0.1, 1, 1, 'ease-in'), at(0.84, 0, 1.03, 0.96), at(0.91, 0.03, 1, 1, 'ease-in'), at(1, 0),
+      ], drop),
+      // Then a hop every now and then. Half a turn looks the same, so it can repeat for ever.
+      hop.animate([
+        at(0, 0), at(0.06, 0, 1.1, 0.86), at(0.2, 0.21, 0.97, 1.04, 'ease-in'), at(0.34, 0, 1.09, 0.89),
+        at(0.42, 0.06, 1, 1, 'ease-in'), at(0.5, 0, 1.03, 0.96), at(0.55, 0), at(1, 0),
+      ], again),
+      spin.animate([{ transform: 'rotate(0deg)' }, { offset: 0.06, transform: 'rotate(0deg)' }, { offset: 0.34, transform: 'rotate(-180deg)' }, { transform: 'rotate(-180deg)' }], again),
+    ];
+    for (const eye of glance) {
+      playing.push(
+        eye.animate([look(0, 1.2, -1), look(0.26, 1.2, 0.5), look(0.44, 1.2, -0.6), look(0.62, 1.2, 0.4), look(0.84, 1.1, 0.3), look(1, 0, 0)], drop),
+        eye.animate([look(0, 0, 0), look(0.07, 1.2, 0.3), look(0.2, 1.2, -0.8), look(0.34, 1.2, 0.4), look(0.52, 1.1, 0.3), look(0.62, 0, 0), look(1, 0, 0)], again),
+      );
+    }
+  }
+  ball.addEventListener('click', () => { if (!calm.matches) bounce(); });
   new IntersectionObserver(([entry]) => {
-    if (calm.matches) { ball.classList.remove('waiting'); return; }
+    if (calm.matches) { rest(); ball.classList.remove('waiting'); return; }
     if (!entry.isIntersecting) {
-      if (roll) roll.cancel();
-      roll = null;
+      rest();
       ball.classList.add('waiting');
-    } else if (!roll && entry.intersectionRatio >= 0.3) {
+    } else if (!playing.length && entry.intersectionRatio >= 0.3) {
       ball.classList.remove('waiting');
-      roll = ball.animate([
-        { transform: `translateX(${far}em) rotate(${turn}deg)`, opacity: 0 },
-        { opacity: 1, offset: 0.08 },
-        { transform: 'translateX(0em) rotate(0deg)', opacity: 1 },
-      ], { duration: 1600, easing: 'cubic-bezier(.22,.7,.25,1)' });
+      bounce();
     }
   }, { threshold: [0, 0.3] }).observe($('#sign p'));
 

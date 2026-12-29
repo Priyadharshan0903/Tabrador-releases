@@ -323,7 +323,9 @@ footer{padding-bottom:0;overflow:clip}
 .sign :is(.mouth,.tongue){display:none}
 .sign .paw{z-index:2;width:.21em;top:.915em}
 .sign .paw.l{left:1.655em}.sign .paw.r{left:2.345em}
-.ball{position:absolute;left:3.03em;top:.752em;width:.21em;height:.21em}
+.ball{position:absolute;cursor:pointer;left:3.03em;top:.752em;width:.21em;height:.21em}
+/* Three boxes: the outer one travels, the middle one bounces, the inner one turns. */
+.ball i{display:block;transform-origin:50% 100%}
 .ball.waiting{opacity:0}
 .yard{background:var(--deep);color:var(--coat)}
 .yard .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px;padding-top:28px;padding-bottom:32px}
@@ -944,7 +946,7 @@ tar -xzf Tabrador-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1</pre>
     <div class="sign" id="sign">
       <svg class="dog" data-dog="0 0" role="img" aria-label="The Tabrador dog, holding on to its name" viewBox="3 3 58 55"><use href="#dog"/></svg>
       <svg class="paw l" viewBox="0 0 80 56" aria-hidden="true" style="color:#f6f0e6"><use href="#paw"/></svg><svg class="paw r" viewBox="0 0 80 56" aria-hidden="true" style="color:#dfa765"><use href="#paw"/></svg>
-      <svg class="ball" id="ball" viewBox="-14 -14 28 28" aria-hidden="true"><use href="#ball-shape"/></svg>
+      <div class="ball" id="ball" aria-hidden="true"><i><svg viewBox="-14 -14 28 28"><use href="#ball-shape"/></svg></i></div>
       <p aria-hidden="true">Tabrador</p>
     </div>
   </div>
