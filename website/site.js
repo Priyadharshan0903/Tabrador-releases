@@ -116,14 +116,25 @@
     return busy;
   });
 
-  // ---- The ball in the footer rolls along the name to the dog.
-  const ball = $('#ball'), sign = $('#sign'), looking = byElement.get($('.dog', sign));
-  movers.push(() => {
-    if (!looking.near) return false;
-    const left = calm.matches ? 0 : 1 - progress(sign);
-    ball.style.transform = left ? `translateX(${(left * 1.5).toFixed(3)}em) rotate(${Math.round(left * 640)}deg)` : '';
-    return false;
-  });
+  // ---- The ball in the footer rolls in along the name, and stops by the dog. It rolls on its own
+  // time, not with the scroll, so the browser can keep it smooth. It turns as far as it travels.
+  const ball = $('#ball'), far = 1, turn = (far / 0.105) * (180 / Math.PI);
+  let roll = null;
+  new IntersectionObserver(([entry]) => {
+    if (calm.matches) { ball.classList.remove('waiting'); return; }
+    if (!entry.isIntersecting) {
+      if (roll) roll.cancel();
+      roll = null;
+      ball.classList.add('waiting');
+    } else if (!roll && entry.intersectionRatio >= 0.3) {
+      ball.classList.remove('waiting');
+      roll = ball.animate([
+        { transform: `translateX(${far}em) rotate(${turn}deg)`, opacity: 0 },
+        { opacity: 1, offset: 0.08 },
+        { transform: 'translateX(0em) rotate(0deg)', opacity: 1 },
+      ], { duration: 1600, easing: 'cubic-bezier(.22,.7,.25,1)' });
+    }
+  }, { threshold: [0, 0.3] }).observe($('#sign p'));
 
   // ---- The approval window on the first screen
   const host = byElement.get($('#host'));
