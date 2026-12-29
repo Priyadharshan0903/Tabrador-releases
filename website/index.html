@@ -316,17 +316,18 @@ footer{padding-bottom:0;overflow:clip}
 .maker{grid-column:1/-1}
 .maker a{font-weight:600!important}
 .maker svg{width:30px;height:30px;fill:currentColor}
-.sign{position:relative;margin-top:44px;padding-top:.78em;font-size:23.8vw}
-.sign p{position:relative;margin:0 0 -.012em -.03em;line-height:.74;letter-spacing:-.065em;font-weight:600;white-space:nowrap;padding-bottom:0}
-.sign>.dog{position:absolute;left:1.62em;top:.225em;width:.98em;clip-path:inset(-30% -20% 10.7% -20%)}
+.sign{position:relative;height:1.452em;margin-top:44px;font-size:23.8vw}
+.word{position:absolute;left:0;bottom:0;width:3.74em;height:auto;overflow:hidden}
+.tail{transform-origin:1120px 130px}
+.sign>.dog{position:absolute;left:1.563em;top:.225em;width:.98em;clip-path:inset(-30% -20% 10.7% -20%)}
 /* Its mouth is behind the letters. */
 .sign :is(.mouth,.tongue){display:none}
 .sign .paw{z-index:2;width:.21em;top:.915em}
-.sign .paw.l{left:1.655em}.sign .paw.r{left:2.345em}
-.ball{position:absolute;cursor:pointer;left:3.03em;top:.752em;width:.21em;height:.21em}
+.sign .paw.l{left:1.55em}.sign .paw.r{left:2.335em}
+.ball{position:absolute;left:2.886em;bottom:0;width:.495em;height:.495em;cursor:pointer}
 /* Three boxes: the outer one travels, the middle one bounces, the inner one turns. */
 .ball i{display:block;transform-origin:50% 100%}
-.ball.waiting{opacity:0}
+.sign.waiting :is(.l,.paw,.ball,.dog){opacity:0}
 .yard{background:var(--deep);color:var(--coat)}
 .yard .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px;padding-top:28px;padding-bottom:32px}
 .yard p{flex:1 1 300px;max-width:52em;font-size:15px}
@@ -431,7 +432,7 @@ footer{padding-bottom:0;overflow:clip}
   .closing .actions{margin-top:40px}
   .closing nav{grid-template-columns:auto auto auto;justify-content:start;gap:24px clamp(28px,4vw,48px);font-size:17px}
   .maker{grid-column:auto}
-  .sign{margin-top:-.02em;font-size:min(25.2vw,428px)}
+  .sign{margin-top:-.02em;font-size:min(25.4vw,432px)}
 }
 @media (min-width:1000px){
   h1{font-size:clamp(44px,6.2vw,116px)}
@@ -947,7 +948,17 @@ tar -xzf Tabrador-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1</pre>
       <svg class="dog" data-dog="0 0" role="img" aria-label="The Tabrador dog, holding on to its name" viewBox="3 3 58 55"><use href="#dog"/></svg>
       <svg class="paw l" viewBox="0 0 80 56" aria-hidden="true" style="color:#f6f0e6"><use href="#paw"/></svg><svg class="paw r" viewBox="0 0 80 56" aria-hidden="true" style="color:#dfa765"><use href="#paw"/></svg>
       <div class="ball" id="ball" aria-hidden="true"><i><svg viewBox="-14 -14 28 28"><use href="#ball-shape"/></svg></i></div>
-      <p aria-hidden="true">Tabrador</p>
+      <!-- The name, drawn by hand. "Tab" is the data: the T is a table, the b is a database. "dor" is the
+           dog: the d has a tail, and the ball is the o. The dog sits between them and guards both. -->
+      <svg class="word" viewBox="0 -30 1514 330" aria-hidden="true">
+        <g class="l" data-l="t"><rect x="0" y="0" width="66" height="62" rx="9" fill="#231c18"/><rect x="72" y="0" width="66" height="62" rx="9" fill="#231c18"/><rect x="144" y="0" width="66" height="62" rx="9" fill="#231c18"/><rect x="72" y="68.0" width="66" height="72.7" rx="9" fill="#231c18"/><rect x="72" y="146.7" width="66" height="72.7" rx="9" fill="#b42335"/><rect x="72" y="225.4" width="66" height="74.6" rx="9" fill="#231c18"/></g>
+        <g class="l" data-l="a"><circle cx="250" cy="200" r="69" fill="none" stroke="#231c18" stroke-width="62"/><path d="M293 300V107H341a14 14 0 0 1 14 14V300Z" fill="#231c18"/></g>
+        <g class="l" data-l="b"><path d="M409 126A82 26 0 0 1 574 126V276A82 24 0 0 1 409 276Z" fill="#231c18"/><path d="M425 126C431 158 574 158 580 126" fill="none" stroke="#f4c95d" stroke-width="9"/><path d="M425 182C431 214 574 214 580 182" fill="none" stroke="#f4c95d" stroke-width="9"/><path d="M425 238C431 270 574 270 580 238" fill="none" stroke="#f4c95d" stroke-width="9"/><path d="M369 300V12a12 12 0 0 1 12-12h38a12 12 0 0 1 12 12V300Z" fill="#231c18"/></g>
+        <g class="l" data-l="r"><path d="M588 300V112a12 12 0 0 1 12-12H650V300Z" fill="#231c18"/><path d="M619 230C619 160 648 131 690 131" fill="none" stroke="#231c18" stroke-width="62" stroke-linecap="round"/></g>
+        <g class="l" data-l="a"><circle cx="827" cy="200" r="69" fill="none" stroke="#231c18" stroke-width="62"/><path d="M870 300V107H918a14 14 0 0 1 14 14V300Z" fill="#231c18"/></g>
+        <g class="l" data-l="d"><circle cx="1046" cy="200" r="69" fill="none" stroke="#231c18" stroke-width="62"/><path d="M1089 130H1151V300H1089Z" fill="#8f5c37"/><clipPath id="tail-shape"><path d="M1089 130C1089 62 1098 22 1124 -6C1138 -22 1162 -26 1170 -12C1177 2 1166 14 1160 28C1151 50 1151 84 1151 130A31 31 0 0 1 1089 130Z"/></clipPath><g class="tail"><g clip-path="url(#tail-shape)"><path d="M1060 -60H1210V170H1060Z" fill="#8f5c37"/><path d="M1060 -60H1210V40L1156 50C1146 34 1136 58 1126 43C1118 32 1110 52 1098 38L1060 40Z" fill="#f6f0e6"/></g></g></g>
+        <g class="l" data-l="r"><path d="M1379 300V112a12 12 0 0 1 12-12H1441V300Z" fill="#231c18"/><path d="M1410 230C1410 160 1439 131 1481 131" fill="none" stroke="#231c18" stroke-width="62" stroke-linecap="round"/></g>
+      </svg>
     </div>
   </div>
   <div class="yard patterned p-yard">
