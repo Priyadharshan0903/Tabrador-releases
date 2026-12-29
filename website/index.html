@@ -286,6 +286,8 @@ mark{padding:3px 8px;border-radius:6px;background:#3a301a;color:var(--gold);font
 .tags{--d:min(104px,calc((100vw - 68px)/3));--ring:24px;--hang:0px;position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:-14px}
 .tags button{position:relative;flex:none;width:var(--d);padding:calc(var(--ring)*.72) 0 0;border:0;background:none;color:var(--ink);font-size:calc(var(--d)*.144);line-height:1.12;letter-spacing:-.025em;font-weight:600;transform-origin:50% 6px}
 .tags span{position:relative;display:flex;align-items:center;justify-content:center;width:var(--d);height:var(--d);padding-top:10%;border-radius:50%;background:var(--steel);box-shadow:inset 0 0 0 calc(var(--d)*.045) var(--steel),inset 0 0 0 calc(var(--d)*.062) #c0c8c8;transition:background .18s,box-shadow .18s}
+.tags button:focus-visible{outline:0}
+.tags button:focus-visible span{outline:3px solid #87becb;outline-offset:3px}
 .tags [aria-selected=true] span{background:var(--gold);box-shadow:inset 0 0 0 calc(var(--d)*.045) var(--gold),inset 0 0 0 calc(var(--d)*.062) #d9a93a}
 .tags span::before{content:"";position:absolute;top:9%;left:45%;width:10%;height:10%;border-radius:50%;background:var(--ink)}
 .tags button::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:var(--ring);height:calc(var(--ring)*1.55);margin-left:calc(var(--ring)*-.5);border:calc(var(--ring)*.18) solid #aab3b3;border-radius:99px}
