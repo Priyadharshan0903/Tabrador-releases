@@ -118,14 +118,13 @@
 
   // ---- The name in the footer comes in like a title card. The letters rise, the dog pops up and takes
   // hold, and the ball bounces in to finish the word. Then the ball hops now and then, and the dog
-  // glances at it and wags. It runs on its own time, not with the scroll, so it stays smooth.
+  // glances at it. It runs on its own time, not with the scroll, so it stays smooth.
   const sign = $('#sign'), ball = $('#ball'), hop = $('i', ball), spin = $('svg', ball);
-  const glance = $$('.eye', sign), tail = $('.tail', sign);
+  const glance = $$('.eye', sign);
   let playing = [];
   const move = (el, frames, options) => playing.push(el.animate(frames, { fill: 'backwards', ...options }));
   const at = (offset, up, wide = 1, high = 1, easing = 'ease-out') => ({ offset, easing, transform: `translateY(${-up}em) scale(${wide}, ${high})` });
   const look = (offset, x, y) => ({ offset, easing: 'ease-out', transform: `translate(${x}px, ${y}px)` });
-  const wag = (offset, turn) => ({ offset, easing: 'ease-in-out', transform: `rotate(${turn}deg)` });
   const turned = (offset, turn) => ({ offset, transform: `rotate(${turn}deg)` });
   const across = (offset, x) => ({ offset, transform: `translateX(${x}em)` });
   const rise = (from) => [{ transform: `translateY(${from})`, opacity: 0 }, { offset: 0.25, opacity: 1 }, { transform: 'translateY(0)', opacity: 1 }];
@@ -157,8 +156,6 @@
       at(0, 0), at(0.06, 0, 1.07, 0.9), at(0.18, 0.24, 0.98, 1.03, 'ease-in'), at(0.3, 0, 1.07, 0.91),
       at(0.37, 0.06, 1, 1, 'ease-in'), at(0.44, 0, 1.02, 0.97), at(0.48, 0), at(1, 0),
     ], again);
-    move(tail, [wag(0, 0), wag(0.5, 0), wag(0.6, 9), wag(0.68, -7), wag(0.76, 9), wag(0.84, -7), wag(0.92, 5), wag(1, 0)], come);
-    move(tail, [wag(0, 0), wag(0.1, 8), wag(0.17, -6), wag(0.24, 8), wag(0.31, -6), wag(0.38, 7), wag(0.46, 0), wag(1, 0)], again);
     for (const eye of glance) {
       move(eye, [look(0, 1.1, -1), look(0.28, 1.2, -0.7), look(0.58, 1.2, 0.8), look(0.7, 1.2, 0.2), look(0.88, 1.1, 0.8), look(1, 0, 0)], come);
       move(eye, [look(0, 0, 0), look(0.06, 1.2, 0.7), look(0.18, 1.2, -0.2), look(0.3, 1.2, 0.8), look(0.46, 1.1, 0.7), look(0.56, 0, 0), look(1, 0, 0)], again);
