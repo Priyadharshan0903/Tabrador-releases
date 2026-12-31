@@ -486,6 +486,7 @@ footer{padding-bottom:0;overflow:clip}
 <link rel="stylesheet" href="patterns.css" media="print" onload="this.media='all'">
 <noscript><style>.answers{gap:36px}.answer{grid-area:auto;visibility:visible}</style></noscript>
 <script src="site.js" defer></script>
+<script src="downloads.js" defer></script>
 </head>
 <body>
 <svg class="shapes" aria-hidden="true">
@@ -867,7 +868,7 @@ footer{padding-bottom:0;overflow:clip}
     <div class="wrap">
       <div class="lead">
         <h2 class="big">Take Tabrador<br>for a walk.</h2>
-        <p>An early version, for Mac and Linux. There’s no account to make, and nothing to sign up for.</p>
+        <p>An early version, for Mac and Linux.<span data-version></span> There’s no account to make, and nothing to sign up for.</p>
       </div>
       <div class="ports">
         <div class="over" style="--at:9%">
@@ -877,7 +878,7 @@ footer{padding-bottom:0;overflow:clip}
           <article class="on-gold">
             <h3>Mac</h3>
             <p>Apple silicon, macOS 15 or later.</p>
-            <a class="pill" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">Download for Mac <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="pill" data-file="mac" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">Download for Mac <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
             <ol><li>Open the .dmg and drag Tabrador into Applications.</li><li>Open it. macOS will refuse the first time, because the app isn’t signed with an Apple Developer ID.</li><li>If you trust the download, go to System Settings, then Privacy &amp; Security, and choose Open Anyway.</li></ol>
           </article>
         </div>
@@ -889,9 +890,9 @@ footer{padding-bottom:0;overflow:clip}
             <h3>Linux</h3>
             <p>64-bit Intel or AMD, with a Vulkan driver.</p>
             <a class="pill pale" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">Download for Linux <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
-            <p><b>Ubuntu 24.04, Debian 13.</b> Get the .deb and run this in its folder.</p>
+            <p><b>Ubuntu 24.04, Debian 13.</b> Get the <a data-file="deb" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">.deb</a> and run this in its folder.</p>
             <pre>sudo apt install ./Tabrador-*-linux-x86_64.deb</pre>
-            <p><b>Fedora 40, or glibc 2.39 and later.</b> Get the .tar.gz.</p>
+            <p><b>Fedora 40, or glibc 2.39 and later.</b> Get the <a data-file="tar" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">.tar.gz</a>.</p>
             <pre>mkdir -p ~/.local
 tar -xzf Tabrador-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1</pre>
             <p>On Linux, for now, passwords are kept only until you quit, and shortcuts use the Super key.</p>
@@ -935,7 +936,7 @@ tar -xzf Tabrador-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1</pre>
     <div class="closing">
       <div>
         <h2 class="big">Good dog. Now<br>try it on a copy.</h2>
-        <div class="actions"><a class="pill" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">Download for Mac <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a><a class="pill pale" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">Download for Linux <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+        <div class="actions"><a class="pill" data-file="mac" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">Download for Mac <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a><a class="pill pale" href="https://github.com/Priyadharshan0903/Tabrador-releases/releases/latest">Download for Linux <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></div>
       </div>
       <nav aria-label="Footer">
         <div><b>On this page</b><a href="#mongodb">MongoDB</a><a href="#commands">Commands</a><a href="#data">Your data</a><a href="#questions">Questions</a><a href="#get">Get Tabrador</a></div>
