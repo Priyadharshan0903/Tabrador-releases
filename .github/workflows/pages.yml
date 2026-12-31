@@ -23,6 +23,7 @@ jobs:
       - name: Check the script and that every file the page asks for is there
         run: |
           node --check website/site.js
+          node --check website/downloads.js
           cd website
           for file in $(grep -oE '(href|src)="[^"#:]+"|url\(fonts/[^)]+\)' index.html | sed -E 's/^(href|src)="|"$|^url\(|\)$//g' | sort -u); do
             test -f "$file" || { echo "missing: $file"; exit 1; }
